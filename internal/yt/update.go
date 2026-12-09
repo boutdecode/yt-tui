@@ -5,7 +5,9 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"os"
 	"os/exec"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"time"
@@ -65,4 +67,25 @@ func versionLess(a, b string) bool {
 		}
 	}
 	return false
+}
+
+// Binaries renvoie tous les exécutables yt-dlp du PATH, dans l'ordre de priorité :
+// le premier est celui que yt-tui utilise réellement.
+func Binaries() []string {
+	var found []string
+	seen := map[string]bool{}
+	for _, dir := range filepath.SplitList(os.Getenv("PATH")) {
+		p := filepath.Join(dir, "yt-dlp")
+		if fi, err := os.Stat(p); err != nil || fi.IsDir() || fi.Mode()&0o111 == 0 {
+			continue
+		}
+		if real, err := filepath.EvalSymlinks(p); err == nil {
+			if seen[real] {
+				continue
+			}
+			seen[real] = true
+		}
+		found = append(found, p)
+	}
+	return found
 }

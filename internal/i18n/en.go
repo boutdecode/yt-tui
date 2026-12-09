@@ -18,6 +18,7 @@ var en = map[string]string{
 	"%d en cours": "%d in progress",
 
 	"ne pas vérifier les mises à jour de yt-dlp au lancement":                                              "do not check for yt-dlp updates at launch",
+	"yt-dlp %s disponible (installé : %s) — plusieurs copies dans le PATH, vérifiez %s":                    "yt-dlp %s is available (installed: %s) — several copies in PATH, check %s",
 	"yt-dlp %s disponible (installé : %s) — mettez-le à jour (yt-dlp -U ou votre gestionnaire de paquets)": "yt-dlp %s is available (installed: %s) — update it (yt-dlp -U or your package manager)",
 
 	// états

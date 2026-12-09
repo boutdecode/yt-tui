@@ -387,7 +387,13 @@ func (m Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		if msg.err != nil {
 			log.Printf("vérification yt-dlp: %v", msg.err)
 		} else if msg.outdated {
-			m.setStatus(txt("yt-dlp %s disponible (installé : %s) — mettez-le à jour (yt-dlp -U ou votre gestionnaire de paquets)", msg.latest, msg.current))
+			bins := yt.Binaries()
+			if len(bins) > 1 {
+				log.Printf("plusieurs yt-dlp dans le PATH (le premier est utilisé) : %v", bins)
+				m.setStatus(txt("yt-dlp %s disponible (installé : %s) — plusieurs copies dans le PATH, vérifiez %s", msg.latest, msg.current, bins[0]))
+			} else {
+				m.setStatus(txt("yt-dlp %s disponible (installé : %s) — mettez-le à jour (yt-dlp -U ou votre gestionnaire de paquets)", msg.latest, msg.current))
+			}
 		}
 	case radioMsg:
 		m.radioBusy = false
